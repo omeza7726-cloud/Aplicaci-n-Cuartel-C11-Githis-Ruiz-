@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102018">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Cuartel C11 Githis-Ruiz</title>
+<style>
+:root{--bg:#0b100d;--panel:#151f19;--panel2:#1d2b22;--green:#173d29;--gold:#d5ad50;--gold2:#f0d58a;--muted:#aeb9b0;--line:#304237;--white:#f5f5ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:18px 16px 14px;background:linear-gradient(140deg,#10251a,#080d0a);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.crest{width:58px;height:58px;border:2px solid var(--gold);border-radius:15px 15px 20px 20px;display:grid;place-items:center;background:linear-gradient(145deg,#203d2a,#080d0a);color:var(--gold2);font-weight:900;font-size:19px;box-shadow:0 0 18px #d5ad5022}
+h1{font-size:18px;letter-spacing:1.4px;margin:0;color:var(--gold2)}.sub{font-size:11px;color:var(--muted);letter-spacing:1.6px;margin-top:3px}
+main{max-width:900px;margin:auto;padding:16px 14px 92px}.welcome{background:linear-gradient(120deg,#1b3827,#111a14);border:1px solid #536344;border-radius:18px;padding:17px;margin:4px 0 16px}.welcome small{color:var(--gold2)}.welcome h2{margin:5px 0;font-size:22px}.welcome p{margin:0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:17px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat b{display:block;font-size:25px;color:var(--gold2)}.stat span{font-size:12px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section-title h3{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.action{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;text-align:left;color:var(--white);min-height:75px;cursor:pointer}.action strong{display:block;margin-top:7px;font-size:13px}.emoji{font-size:22px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101812;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:8}nav button{border:0;background:none;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;cursor:pointer}nav button.active{color:var(--gold2)}nav span{font-size:19px}
+button.primary{background:var(--gold);color:#16150f;border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer}button.secondary{background:var(--panel2);color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:10px 13px;cursor:pointer}
+input,select,textarea{width:100%;background:#0d1510;color:var(--white);border:1px solid var(--line);border-radius:9px;padding:11px;margin:5px 0 12px;font:inherit}label{font-size:12px;color:var(--gold2)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formgrid .full{grid-column:1/-1}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.tag{font-size:10px;border:1px solid #647b50;color:var(--gold2);padding:4px 7px;border-radius:20px}
+.page{display:none}.page.active{display:block}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.notice{font-size:12px;color:var(--muted);line-height:1.5;background:#18251d;border-radius:10px;padding:11px;margin-top:12px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="crest">C11</div><div><h1>CUARTEL C11</h1><div class="sub">GITHIS-RUIZ · CRIADERO Y COMUNIDAD</div></div></div></header>
+<main>
+<section id="inicio" class="page active">
+ <div class="welcome"><small>BIENVENIDO, ADMINISTRADOR</small><h2>Oscar Meza</h2><p>Tu criadero, tus registros y tu comunidad en un solo lugar.</p></div>
+ <div class="stats">
+  <div class="stat"><b id="totalAves">0</b><span>Aves registradas</span></div>
+  <div class="stat"><b id="totalGallos">0</b><span>Gallos</span></div>
+  <div class="stat"><b id="totalGallinas">0</b><span>Gallinas</span></div>
+  <div class="stat"><b id="totalPollitos">0</b><span>Pollitos</span></div>
+ </div>
+ <div class="section-title"><h3>Panel del criadero</h3><span class="muted">Accesos rápidos</span></div>
+ <div class="actions">
+  <button class="action" onclick="showPage('aves')"><span class="emoji">🐓</span><strong>Mis aves</strong></button>
+  <button class="action" onclick="showPage('genealogia')"><span class="emoji">🧬</span><strong>Genealogía</strong></button>
+  <button class="action" onclick="showPage('incubacion')"><span class="emoji">🥚</span><strong>Incubación</strong></button>
+  <button class="action" onclick="showPage('salud')"><span class="emoji">💚</span><strong>Salud y vacunas</strong></button>
+  <button class="action" onclick="showPage('economia')"><span class="emoji">💰</span><strong>Compras y ventas</strong></button>
+  <button class="action" onclick="showPage('comunidad')"><span class="emoji">💬</span><strong>Comunidad</strong></button>
+ </div>
+ <div class="notice">Prototipo inicial: los registros se guardan en este dispositivo. Para compartirlos entre teléfonos, activar cuentas reales, invitaciones y chat se necesita conectar un servidor seguro.</div>
+</section>
+<section id="aves" class="page">
+ <div class="section-title"><h3>Registro de aves</h3><button class="primary" onclick="document.getElementById('formAve').hidden=false">+ Agregar ave</button></div>
+ <form id="formAve" class="card" hidden>
+  <div class="formgrid">
+   <div><label>Código / identificación *</label><input id="codigo" required placeholder="Ej. C11-001"></div>
+   <div><label>Nombre o apodo</label><input id="nombre" placeholder="Ej. Dorado"></div>
+   <div><label>Sexo</label><select id="sexo"><option>Gallo</option><option>Gallina</option><option>Pollito</option><option>Pollita</option><option>Desconocido</option></select></div>
+   <div><label>Raza</label><input id="raza" placeholder="Raza o cruce"></div>
+   <div><label>Fecha de nacimiento</label><input id="nacimiento" type="date"></div>
+   <div><label>Color / señas</label><input id="color" placeholder="Descripción"></div>
+   <div><label>Padre (código)</label><input id="padre" placeholder="Código del padre"></div>
+   <div><label>Madre (código)</label><input id="madre" placeholder="Código de la madre"></div>
+   <div class="full"><label>Observaciones</label><textarea id="observaciones" rows="2" placeholder="Notas del ave"></textarea></div>
+  </div>
+  <button class="primary" type="submit">Guardar ave</button> <button class="secondary" type="button" onclick="this.form.hidden=true">Cancelar</button>
+ </form>
+ <div id="listaAves" class="card"><div class="empty">Todavía no hay aves. Pulsa “Agregar ave” para comenzar.</div></div>
+</section>
+<section id="genealogia" class="page"><div class="section-title"><h3>Genealogía</h3></div><div class="card"><p class="muted">Consulta los padres registrados en la ficha de cada ave. Escribe un código para buscar su familia.</p><input id="buscarGenealogia" placeholder="Código o nombre del ave" oninput="renderGenealogia()"><div id="resultadoGenealogia" class="empty">Registra aves y sus padres para construir el árbol genealógico.</div></div></section>
+<section id="incubacion" class="page"><div class="section-title"><h3>Incubación y nacimientos</h3></div><div class="card"><label>Fecha de inicio de incubación</label><input type="date"><label>Cantidad de huevos</label><input type="number" min="1" placeholder="Ej. 12"><label>Notas / fecha estimada de nacimiento</label><textarea rows="2" placeholder="Anota observaciones del lote"></textarea><button class="primary" onclick="alert('En esta primera versión, el formulario es una maqueta. Próxima etapa: guardar lotes de incubación.')">Guardar lote (próximamente)</button></div></section>
+<section id="salud" class="page"><div class="section-title"><h3>Salud y vacunas</h3></div><div class="card"><label>Ave (código)</label><input placeholder="Ej. C11-001"><label>Fecha de atención</label><input type="date"><label>Tipo de registro</label><select><option>Vacuna</option><option>Desparasitación</option><option>Tratamiento</option><option>Revisión</option></select><label>Detalle</label><textarea rows="2" placeholder="Producto, dosis indicada y observaciones"></textarea><button class="primary" onclick="alert('Módulo de salud en preparación.')">Guardar atención (próximamente)</button></div></section>
+<section id="economia" class="page"><div class="section-title"><h3>Compras, ventas y gastos</h3></div><div class="card"><label>Tipo de movimiento</label><select><option>Venta</option><option>Compra</option><option>Alimentación</option><option>Medicamentos</option><option>Otros gastos</option></select><label>Descripción</label><input placeholder="Ej. Venta de pollo C11-014"><label>Monto (C$)</label><input type="number" min="0" step="0.01" placeholder="0.00"><label>Fecha</label><input type="date"><button class="primary" onclick="alert('Módulo económico en preparación.')">Guardar movimiento (próximamente)</button></div></section>
+<section id="comunidad" class="page"><div class="section-title"><h3>Comunidad C11</h3></div><div class="card"><p>Espacio para el chat privado de los criadores invitados por Oscar Meza.</p><label>Mensaje de prueba</label><textarea id="mensaje" rows="3" placeholder="Escribe un mensaje..."></textarea><button class="primary" onclick="alert('El chat grupal requiere conexión a un servidor y cuentas autorizadas. Todavía no envía mensajes.')">Enviar (próximamente)</button><div class="notice">El chat, las invitaciones y la sincronización entre teléfonos se habilitarán al conectar el servicio en línea.</div></div></section>
+<section id="perfil" class="page"><div class="section-title"><h3>Perfil y administración</h3></div><div class="card"><h3>Oscar Meza</h3><span class="tag">Administrador principal · diseño</span><p class="muted">Cuartel C11 Githis-Ruiz</p><p class="muted">El acceso con cédula, contraseña y aprobación de miembros se implementará con autenticación segura. No introduzcas aquí tu número de cédula ni contraseñas reales en este prototipo.</p></div></section>
+</main>
+<nav>
+ <button class="active" data-page="inicio" onclick="showPage('inicio')"><span>⌂</span>Inicio</button>
+ <button data-page="aves" onclick="showPage('aves')"><span>🐓</span>Aves</button>
+ <button data-page="genealogia" onclick="showPage('genealogia')"><span>🧬</span>Familia</button>
+ <button data-page="comunidad" onclick="showPage('comunidad')"><span>💬</span>Chat</button>
+ <button data-page="perfil" onclick="showPage('perfil')"><span>♙</span>Perfil</button>
+</nav>
+<script>
+const KEY='c11_githis_ruiz_aves_v1';
+let aves=[];try{aves=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){aves=[]}
+function save(){localStorage.setItem(KEY,JSON.stringify(aves));render()}
+function edad(fecha){if(!fecha)return 'No indicada';let d=new Date(fecha+'T00:00:00'),n=new Date();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;if(m<0)return 'Fecha futura';let a=Math.floor(m/12),r=m%12;return a?`${a} año(s) y ${r} mes(es)`:m?`${m} mes(es)`:'Menos de un mes'}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='aves'||id==='inicio')render();if(id==='genealogia')renderGenealogia()}
+document.getElementById('formAve').addEventListener('submit',e=>{e.preventDefault();let a={};['codigo','nombre','sexo','raza','nacimiento','color','padre','madre','observaciones'].forEach(k=>a[k]=document.getElementById(k).value.trim());if(aves.some(x=>x.codigo.toLowerCase()===a.codigo.toLowerCase())){alert('Ese código ya existe. Usa uno diferente.');return}aves.push(a);save();e.target.reset();e.target.hidden=true;});
+function render(){document.getElementById('totalAves').textContent=aves.length;document.getElementById('totalGallos').textContent=aves.filter(a=>a.sexo==='Gallo').length;document.getElementById('totalGallinas').textContent=aves.filter(a=>a.sexo==='Gallina').length;document.getElementById('totalPollitos').textContent=aves.filter(a=>['Pollito','Pollita'].includes(a.sexo)).length;let box=document.getElementById('listaAves');if(!aves.length){box.innerHTML='<div class="empty">Todavía no hay aves. Pulsa “Agregar ave” para comenzar.</div>';return}box.innerHTML=aves.map((a,i)=>`<div class="item"><div><b>${esc(a.codigo)} · ${esc(a.nombre||a.sexo)}</b><div class="muted">${esc(a.raza||'Raza no indicada')} · ${edad(a.nacimiento)}</div><div class="muted">Padre: ${esc(a.padre||'—')} | Madre: ${esc(a.madre||'—')}</div></div><span class="tag">${esc(a.sexo)}</span><button class="secondary" onclick="borrarLocal(${i})" title="Eliminar de este dispositivo">×</button></div>`).join('')}
+function borrarLocal(i){if(confirm('¿Eliminar este registro de este dispositivo?')){aves.splice(i,1);save()}}
+function renderGenealogia(){let q=(document.getElementById('buscarGenealogia').value||'').toLowerCase();let found=aves.filter(a=>(a.codigo+' '+a.nombre).toLowerCase().includes(q));let el=document.getElementById('resultadoGenealogia');if(!found.length){el.innerHTML='No se encontraron aves con ese dato.';return}el.innerHTML=found.map(a=>`<div class="item"><div><b>${esc(a.codigo)} · ${esc(a.nombre||a.sexo)}</b><div class="muted">Padre: ${esc(a.padre||'No registrado')} · Madre: ${esc(a.madre||'No registrada')}</div><div class="muted">Nacimiento: ${esc(a.nacimiento||'No indicado')} · Edad: ${edad(a.nacimiento)}</div></div></div>`).join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body></html>
